@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="robots" content="noindex,nofollow,noarchive">
+    <meta name="referrer" content="no-referrer">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <meta name="theme-color" content="#10060e">
+    <meta name="description" content="Coloca os fones, dá o play e vem ler uma coisa que escrevi pra você.">
+    <meta property="og:title" content="Pra você, meu amor">
+    <meta property="og:description" content="Uma surpresa de Thomas, com amor.">
+    <title>Pra você, meu amor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="poeira" aria-hidden="true"></div>
+    <audio id="musica" preload="auto" loop src="amor-sem-fim.mp3"></audio>
+    <button id="som" hidden aria-label="Pausar música">
+        <span class="ondas" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span id="rotulo">Pausar</span>
+    </button>
+
+    <main>
+        <section class="cartao" id="abertura" aria-label="Convite">
+            <div class="legenda">De Thomas, com amor</div>
+            <div class="capa" aria-hidden="true">
+                <div class="disco"><div class="selo">
+                    <svg viewBox="0 0 40 40"><path fill="#fff0e9" d="M20 35 C14 29 3 23 3 13 A9 9 0 0 1 20 9 A9 9 0 0 1 37 13 C37 23 26 29 20 35Z"/></svg>
+                </div></div>
+                <div class="agulha"></div>
+                <b>✧</b><b>✦</b><b>✧</b>
+            </div>
+            <h1>Pra você, <em>meu amor</em></h1>
+            <p id="convite">Dá o play e ouve essa música comigo enquanto lê o que escrevi pra você.</p>
+            <button class="principal" id="play">
+                <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 4.5a2 2 0 0 1 3-1.7l13 7.5a2 2 0 0 1 0 3.4L8 21.2a2 2 0 0 1-3-1.7z"/></svg>
+                <span>Dar play na música</span>
+            </button>
+            <div class="faixa">Amor Sem Fim · Grupo Revelação</div>
+            <p id="aviso" role="status" hidden></p>
+            <button id="silencio" class="texto" hidden>Ver sem música</button>
+        </section>
+
+        <section class="cartao" id="bilhete" aria-label="Nossa história" hidden>
+            <div class="passos" aria-hidden="true"></div>
+            <div id="frase" aria-live="polite" aria-atomic="true">
+                <h2></h2>
+                <p></p>
+            </div>
+            <button id="coracao" aria-label="Próxima mensagem">
+                <svg viewBox="0 0 110 104" aria-hidden="true">
+                    <defs>
+                        <radialGradient id="luz" cx=".36" cy=".21" r=".84">
+                            <stop stop-color="#ffb6c4"/><stop offset=".31" stop-color="#ff5383"/>
+                            <stop offset=".72" stop-color="#ce0e4e"/><stop offset=".9" stop-color="#8b093e"/>
+                            <stop offset="1" stop-color="#ff5288"/>
+                        </radialGradient>
+                    </defs>
+                    <path d="M55 95 C47 90 7 63 7 34 C7 6 40 -1 55 21 C70 -1 103 6 103 34 C103 63 63 90 55 95Z" fill="url(#luz)" stroke="#ff87a5"/>
+                    <path d="M16 33 Q18 13 36 15 Q20 21 16 33" fill="#fff2e7" opacity=".8"/>
+                </svg>
+                <span>Toque no coração</span>
+            </button>
+        </section>
+
+        <section id="final" aria-label="Minha declaração" hidden>
+            <div class="flor">
+                <video id="rosa" muted playsinline preload="auto" disablepictureinpicture
+                    src="rosa.mp4" aria-label="Uma rosa se abre em milhares de partículas cor-de-rosa"></video>
+                <img id="aberta" hidden src="aberta.jpg" alt="Uma rosa cor-de-rosa em plena floração">
+            </div>
+            <div id="carta" class="guardada">
+                <h2 tabindex="-1">Obrigado por ser o meu <em>ponto de paz</em> nesse mundo caótico que é a minha mente.</h2>
+                <p>Eu te amo, minha esposa.</p>
+                <div class="assinatura">Com amor, Thomas <span>♥</span></div>
+                <button class="texto" id="repetir">↻ &nbsp; Ver de novo</button>
+            </div>
+            <small>Rosa em partículas · @formflux.dev</small>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

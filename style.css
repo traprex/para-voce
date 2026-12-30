@@ -1,0 +1,120 @@
+@font-face{font-family:Carta;src:url("CormorantGaramond_400Regular.woff")}
+@font-face{font-family:Carta;font-style:italic;src:url("CormorantGaramond_400Regular_Italic.woff")}
+@font-face{font-family:Leitura;src:url("DMSans_400Regular.woff")}
+:root{color-scheme:dark;--rosa:#ffb3cb;--letra:#ffeff0}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+body{
+    font:16px Leitura,sans-serif;color:var(--letra);
+    background:#0b040a;min-height:100vh;min-height:100svh;
+    display:grid;place-items:center;text-align:center;
+}
+body:before,.poeira{
+    position:fixed;inset:0;pointer-events:none;overflow:hidden;
+}
+body:before{
+    content:"";
+    background:radial-gradient(ellipse at 50% 34%,#5f14346b,transparent 58%),
+        radial-gradient(ellipse at 20% 95%,#390e2566,transparent 62%),#0b040b;
+    transition:opacity 1.4s;
+}
+.floresceu:before{opacity:.25}
+.poeira i{position:absolute;border-radius:50%;background:#ffb9ce;box-shadow:0 0 6px #f53377;opacity:.6}
+main{position:relative;width:min(92%,456px);margin:53px auto}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible{outline:2px solid #ffc2d6;outline-offset:5px}
+button:disabled{opacity:.55;cursor:progress}
+.cartao{
+    width:100%;border:1px solid transparent;border-radius:32px;
+    background:linear-gradient(154deg,#351527,#1f0c1a 56%,#180b15) padding-box,
+      linear-gradient(145deg,#f6a5c482,#7d24443b 43%,#d66b8f80) border-box;
+    padding:clamp(26px,5svh,48px) clamp(21px,6vw,43px);
+    box-shadow:0 30px 80px #0005,0 0 80px #fa1c5d0c;
+}
+.legenda{font-size:10px;letter-spacing:.24em;text-transform:uppercase;display:flex;align-items:center;justify-content:center;gap:12px;color:#fbc2cd}
+.legenda:before,.legenda:after{content:"";height:1px;width:30px;background:linear-gradient(90deg,transparent,#f7b5c4)}
+.legenda:after{transform:rotate(180deg)}
+h1,h2{font:normal clamp(40px,10vw,55px)/1.02 Carta,Georgia,serif;text-wrap:balance;letter-spacing:-.025em}
+em{color:var(--rosa)}
+h1 em{display:block;font-size:1.12em}
+p{margin:20px auto 0;color:#eed5dd;font-size:clamp(16px,4.15vw,18px);line-height:1.55;text-wrap:pretty}
+#convite{max-width:315px;text-wrap:balance}
+.principal{
+    background:linear-gradient(110deg,#ffd3db,#ff9fbd);color:#380e23;
+    border-radius:40px;display:inline-flex;align-items:center;justify-content:center;
+    gap:12px;min-height:54px;padding:14px 30px;margin-top:29px;font-size:16px;font-weight:bold;
+    box-shadow:0 6px 32px #ea356b33,inset 0 1px 1px #fff9;transition:transform .2s;
+}
+.principal:active{transform:scale(.97)}
+.texto{display:block;margin:10px auto 0;padding:12px 15px;color:#edb9c9;font-size:14px}
+.texto:hover{text-decoration:underline}
+#aviso,#status{font-size:14px;color:#ffccdb}
+#status:empty{display:none}
+/* O disco é desenhado com círculos concêntricos. */
+.capa{position:relative;width:clamp(120px,19svh,169px);aspect-ratio:1;margin:30px auto}
+.disco,.selo{display:grid;place-items:center;aspect-ratio:1;border-radius:50%}
+.disco{
+    width:100%;border:1px solid #e897ac54;box-shadow:0 8px 28px #090109d6,0 0 48px #ed416937;
+    background:repeating-radial-gradient(circle,transparent 0 2px,#ffd7e414 2px 3px),
+      conic-gradient(from -40deg,#58384e,#120c17 12%,#0a0910 24%,#724352 33%,#221122 38%,#110d17 48%,#55344c 55%,#0e0913 69%,#462334 85%,#120914 92%,#58384e);
+    animation:girar 18s linear infinite;
+}
+@keyframes girar{to{transform:rotate(360deg)}}
+.selo{width:39%;background:linear-gradient(155deg,#ff98ae,#cb245b 65%,#8f113f);outline:1px solid #ebb0a766;outline-offset:4px;box-shadow:inset 0 0 0 3px #ffddd231}
+.selo svg{width:50%}
+.agulha{position:absolute;top:3%;right:-5%;width:9%;height:9%;border-radius:50%;background:#ffccd5;box-shadow:0 0 0 3px #5d2a40,0 0 0 4px #ce8a9f}
+.agulha:before{content:"";position:absolute;top:66%;left:25%;width:58%;height:480%;border-radius:6px;background:linear-gradient(90deg,#9a5867,#ffe2d7,#ad596e);transform-origin:top;transform:rotate(20deg)}
+.agulha:after{content:"";position:absolute;top:466%;left:-180%;width:96%;height:175%;border-radius:3px;background:linear-gradient(90deg,#945462,#ffe6de);transform:rotate(38deg)}
+.capa b{position:absolute;font:normal 26px Georgia;color:#ffc6d1;left:-24%;top:15%}
+.capa b:nth-of-type(2){left:-10%;top:66%;font-size:16px}
+.capa b:last-child{left:109%;top:72%;font-size:20px}
+/* Bilhetes */
+.passos{display:flex;gap:8px;justify-content:center;margin:7px 0 32px}
+.passos i{width:6px;height:6px;background:#82435c;border-radius:10px;transition:.35s}
+.passos .lido{background:#ffacc9}
+.passos .atual{width:24px}
+#frase{min-height:213px;display:grid;align-content:center}
+#frase h2{font-style:italic;color:var(--rosa);font-size:clamp(38px,10vw,50px)}
+#coracao{margin:30px auto 0;color:#ffc2d8;font-size:14px;letter-spacing:.04em}
+#coracao svg{display:block;margin:0 auto 15px;width:86px;animation:batida 1.55s ease-in-out infinite;filter:drop-shadow(0 4px 19px #fa1b6699)}
+@keyframes batida{0%,32%,65%,100%{transform:scale(1)}18%{transform:scale(1.14)}47%{transform:scale(1.08)}}
+#som{position:fixed;z-index:3;right:16px;top:max(12px,env(safe-area-inset-top));padding:10px 15px;
+    border:1px solid #f7b6d134;border-radius:48px;background:#230c19e8;font-size:13px;
+    display:flex;align-items:center;gap:9px;color:#ffd4df;min-height:42px}
+.ondas{display:flex;align-items:center;gap:3px;height:15px}
+.ondas i{width:2px;height:13px;background:#ffc3d2;border-radius:8px;animation:onda .6s alternate infinite}
+.ondas i:nth-child(2){animation-delay:-.4s;height:16px}
+.ondas i:nth-child(3){animation-delay:-.7s}
+.ondas i:last-child{animation-delay:-.2s;height:10px}
+@keyframes onda{to{transform:scaleY(.23)}}
+.pausado i{animation:none;transform:scaleY(.4)}
+/* A rosa do vídeo e a carta */
+.floresceu main{margin:49px auto 16px;width:min(91%,560px)}
+.flor{margin:auto;width:min(100%,42svh,393px);aspect-ratio:5/6;mix-blend-mode:screen;
+    mask-image:linear-gradient(transparent,#000 6%,#000 92%,transparent 97%);
+    -webkit-mask-image:linear-gradient(transparent,#000 6%,#000 92%,transparent 97%)}
+.flor video,.flor img{display:block;width:100%;height:100%;object-fit:contain}
+#carta{margin:6px auto 0}
+.guardada{visibility:hidden}
+#carta h2{outline:none;font-size:clamp(29px,4.2svh,43px);line-height:1.09;font-weight:400}
+#carta em{white-space:nowrap}
+#carta p{font-size:17px;margin-top:21px}
+.assinatura{font:italic 28px Carta,serif;color:var(--rosa);margin-top:5px}
+.assinatura span{font:16px Georgia}
+#repetir{margin-top:15px;border:1px solid #f0aabb42;border-radius:30px;padding:12px 21px}
+small{display:block;margin-top:17px;font-size:10px;color:#b1879b}
+#final:has(.guardada) small{visibility:hidden}
+@media(max-height:710px){
+    main{margin:55px auto 16px}
+    .cartao{padding-block:24px}
+    .capa{margin:19px auto;width:104px}
+    #convite{margin-top:12px}
+    .principal{margin-top:20px}
+    .flor{width:min(100%,37svh)}
+}
+@media(prefers-reduced-motion:reduce){
+    *,*:before,*:after{animation:none!important;transition:none!important}
+}
+.faixa{font-size:13px;margin-top:16px;color:#dca0b7}
+@media(max-height:650px){#abertura{padding-block:22px}main{margin:25px auto}main:has(#bilhete:not([hidden])){margin-top:60px}}
